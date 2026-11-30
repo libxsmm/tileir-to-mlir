@@ -2669,7 +2669,7 @@ struct ConvertScan : public OpConversionPattern<cuda_tile::ScanOp> {
     auto scanOp = vector::ScanOp::create(rewriter, loc, kind, source, initVal,
                                          /*reduction_dim=*/dim,
                                          /*inclusive=*/true);
-    rewriter.replaceOp(op, scanOp.getDest());
+    rewriter.replaceOp(op, scanOp.getResult());
     return success();
   }
 };
